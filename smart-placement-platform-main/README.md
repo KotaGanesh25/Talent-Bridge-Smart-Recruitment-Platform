@@ -1,4 +1,4 @@
-# Smart Student Placement & Recruitment Platform
+# Talent Bridge Smart Recruitment Platform
 
 A centralized platform that matches students to company-specific eligibility
 criteria and tracks placement applications end-to-end — built with plain
