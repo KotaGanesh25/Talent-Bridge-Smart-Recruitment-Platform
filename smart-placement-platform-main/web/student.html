@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Dashboard — Smart Placement Platform</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="app-shell">
+  <div class="topbar">
+    <div class="brand-mark"><span class="dot"></span> Smart Placement</div>
+    <div class="who">
+      <span>Signed in as <b id="whoName">—</b></span>
+      <button class="logout-btn" onclick="logout()">Sign out</button>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="drives" onclick="switchTab('drives')">Placement Drives</button>
+    <button class="tab-btn" data-tab="applications" onclick="switchTab('applications')">My Applications</button>
+    <button class="tab-btn" data-tab="profile" onclick="switchTab('profile')">Profile & Skills</button>
+  </div>
+
+  <div class="container">
+
+    <!-- DRIVES TAB -->
+    <div id="tab-drives">
+      <div class="page-head">
+        <h1>Open placement drives</h1>
+        <p>Companies matching your branch, CGPA and backlog record are shown eligible.</p>
+      </div>
+      <div id="drivesList" class="drive-list"></div>
+    </div>
+
+    <!-- APPLICATIONS TAB -->
+    <div id="tab-applications" style="display:none">
+      <div class="page-head">
+        <h1>My applications</h1>
+        <p>Track where each application stands in the recruitment pipeline.</p>
+      </div>
+      <div id="appsList" class="app-list"></div>
+    </div>
+
+    <!-- PROFILE TAB -->
+    <div id="tab-profile" style="display:none">
+      <div class="page-head">
+        <h1>Profile & skills</h1>
+        <p>Keep your skill set current — it's used to match you against company requirements.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card form-card">
+          <div class="section-title">Academic profile</div>
+          <div id="profileInfo"></div>
+        </div>
+        <div class="card form-card">
+          <div class="section-title">Your skills</div>
+          <div id="skillsChecklist" style="margin-bottom:14px;"></div>
+          <button class="btn-primary" id="saveSkillsBtn" onclick="saveSkills()">Save skills</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/student.js"></script>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard — Smart Placement Platform</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="app-shell">
+  <div class="topbar">
+    <div class="brand-mark"><span class="dot"></span> Smart Placement</div>
+    <div class="who">
+      <span>Placement cell — <b id="whoName">—</b></span>
+      <button class="logout-btn" onclick="logout()">Sign out</button>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="overview" onclick="switchTab('overview')">Overview</button>
+    <button class="tab-btn" data-tab="companies" onclick="switchTab('companies')">Companies</button>
+    <button class="tab-btn" data-tab="drives" onclick="switchTab('drives')">Drives & Applicants</button>
+    <button class="tab-btn" data-tab="students" onclick="switchTab('students')">Students</button>
+  </div>
+
+  <div class="container">
+
+    <!-- OVERVIEW / ANALYTICS -->
+    <div id="tab-overview">
+      <div class="page-head">
+        <h1>Placement analytics</h1>
+        <p>Application, selection and company-wise outcomes across all drives.</p>
+      </div>
+      <div class="stat-grid" id="statGrid"></div>
+      <div class="grid-2">
+        <div class="card form-card">
+          <div class="section-title">Company-wise outcomes</div>
+          <div id="companyChart" class="bar-chart"></div>
+        </div>
+        <div class="card form-card">
+          <div class="section-title">Branch-wise selections</div>
+          <div id="branchChart" class="bar-chart"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COMPANIES -->
+    <div id="tab-companies" style="display:none">
+      <div class="page-head" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;">
+        <div>
+          <h1>Companies</h1>
+          <p>Define eligibility criteria — the platform matches students automatically.</p>
+        </div>
+        <button class="btn-primary" style="width:auto;padding:10px 18px;" onclick="openCompanyModal()">+ Add company</button>
+      </div>
+      <div id="companiesList" class="company-list"></div>
+    </div>
+
+    <!-- DRIVES & APPLICANTS -->
+    <div id="tab-drives" style="display:none">
+      <div class="page-head" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;">
+        <div>
+          <h1>Placement drives</h1>
+          <p>Create drives, then review and progress applicants through each recruitment stage.</p>
+        </div>
+        <button class="btn-primary" style="width:auto;padding:10px 18px;" onclick="openDriveModal()">+ New drive</button>
+      </div>
+      <div id="drivesAdminList" class="drive-list"></div>
+
+      <div id="applicantsPanel" style="display:none;margin-top:28px;">
+        <div class="section-title" id="applicantsTitle">Applicants</div>
+        <div class="card" style="overflow-x:auto;">
+          <table id="applicantsTable">
+            <thead>
+              <tr><th>Student</th><th>Branch</th><th>CGPA</th><th>Stage</th><th>Remarks</th><th></th></tr>
+            </thead>
+            <tbody id="applicantsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- STUDENTS -->
+    <div id="tab-students" style="display:none">
+      <div class="page-head">
+        <h1>Registered students</h1>
+        <p>All students registered on the platform, with their listed skills.</p>
+      </div>
+      <div class="card" style="overflow-x:auto;">
+        <table id="studentsTable">
+          <thead>
+            <tr><th>Name</th><th>Branch</th><th>CGPA</th><th>Backlogs</th><th>Skills</th></tr>
+          </thead>
+          <tbody id="studentsBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- COMPANY MODAL -->
+<div class="overlay" id="companyOverlay">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('companyOverlay')">✕</button>
+    <h3>Add company</h3>
+    <form id="companyForm">
+      <div class="field"><label>Company name</label><input type="text" id="cName" required></div>
+      <div class="field"><label>Description</label><textarea id="cDesc" rows="2"></textarea></div>
+      <div class="field-row">
+        <div class="field"><label>Min CGPA</label><input type="number" id="cMinCgpa" step="0.01" value="6.0" required></div>
+        <div class="field"><label>Max backlogs</label><input type="number" id="cMaxBacklogs" value="0" required></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label>Allowed branches (comma-separated)</label><input type="text" id="cBranches" placeholder="CSE,IT,ECE" required></div>
+        <div class="field"><label>Package (LPA)</label><input type="number" id="cPackage" step="0.1" value="6" required></div>
+      </div>
+      <div class="field"><label>Required skills (comma-separated)</label><input type="text" id="cSkills" placeholder="Java, SQL, DBMS"></div>
+      <button type="submit" class="btn-primary" id="companySaveBtn">Create company</button>
+    </form>
+  </div>
+</div>
+
+<!-- DRIVE MODAL -->
+<div class="overlay" id="driveOverlay">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('driveOverlay')">✕</button>
+    <h3>New placement drive</h3>
+    <form id="driveForm">
+      <div class="field">
+        <label>Company</label>
+        <select id="dCompany" required></select>
+      </div>
+      <div class="field"><label>Role title</label><input type="text" id="dRole" placeholder="Software Engineer" required></div>
+      <div class="field-row">
+        <div class="field"><label>Drive date</label><input type="date" id="dDate" required></div>
+        <div class="field"><label>Registration deadline</label><input type="date" id="dDeadline" required></div>
+      </div>
+      <div class="field"><label>Location</label><input type="text" id="dLocation" placeholder="Bangalore / Remote"></div>
+      <button type="submit" class="btn-primary" id="driveSaveBtn">Create drive</button>
+    </form>
+  </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

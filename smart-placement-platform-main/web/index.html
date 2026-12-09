@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Placement Platform — Sign In</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="auth-shell">
+
+  <div class="auth-visual">
+    <div class="brand-mark"><span class="dot"></span> Smart Placement</div>
+
+    <div class="auth-headline">
+      <h1>Every eligible student, matched to the right drive — automatically.</h1>
+      <p>A single system for the placement cell: eligibility-matched companies, live recruitment tracking, and outcome analytics — no spreadsheets required.</p>
+    </div>
+
+    <div class="stage-preview">
+      <span class="stage-chip on">Applied</span>
+      <span class="stage-chip">Shortlisted</span>
+      <span class="stage-chip">Interview</span>
+      <span class="stage-chip">Selected</span>
+    </div>
+  </div>
+
+  <div class="auth-form-wrap">
+    <div class="auth-card">
+
+      <div class="role-toggle">
+        <button id="tabStudent" class="active" onclick="setRole('student')">Student</button>
+        <button id="tabAdmin" onclick="setRole('admin')">Placement Admin</button>
+      </div>
+
+      <div id="msg" class="msg"></div>
+
+      <!-- LOGIN -->
+      <div id="loginView">
+        <h2 id="loginTitle">Welcome back</h2>
+        <p class="auth-sub" id="loginSub">Sign in to track your applications.</p>
+
+        <form id="loginForm" novalidate>
+          <div class="field" id="loginEmailField">
+            <label>Email</label>
+            <input type="email" id="loginEmail" placeholder="you@college.edu">
+          </div>
+          <div class="field" id="loginUsernameField" style="display:none">
+            <label>Username</label>
+            <input type="text" id="loginUsername" placeholder="admin">
+          </div>
+          <div class="field">
+            <label>Password</label>
+            <input type="password" id="loginPassword" placeholder="••••••••" required>
+          </div>
+          <button type="submit" class="btn-primary" id="loginBtn">Sign in</button>
+        </form>
+
+        <div class="switch-line" id="registerSwitch">
+          New here? <button onclick="showRegister()">Create a student account</button>
+        </div>
+
+        <div class="hint-box">
+          <b>Demo logins</b> — Student: aisha@example.com / student123 &nbsp;·&nbsp;
+          Admin: admin / admin123
+        </div>
+      </div>
+
+      <!-- REGISTER (student only) -->
+      <div id="registerView" style="display:none">
+        <h2>Create your account</h2>
+        <p class="auth-sub">Register once — apply to every drive you're eligible for.</p>
+
+        <form id="registerForm" novalidate>
+          <div class="field">
+            <label>Full name</label>
+            <input type="text" id="regName" required>
+          </div>
+          <div class="field">
+            <label>Email</label>
+            <input type="email" id="regEmail" required>
+          </div>
+          <div class="field">
+            <label>Password</label>
+            <input type="password" id="regPassword" required minlength="4">
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label>Branch</label>
+              <select id="regBranch" required>
+                <option value="">Select</option>
+                <option>CSE</option><option>IT</option><option>ECE</option>
+                <option>EEE</option><option>ME</option><option>CE</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Passing year</label>
+              <input type="number" id="regYear" value="2026" required>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label>CGPA</label>
+              <input type="number" id="regCgpa" step="0.01" min="0" max="10" required>
+            </div>
+            <div class="field">
+              <label>Backlogs</label>
+              <input type="number" id="regBacklogs" value="0" min="0" required>
+            </div>
+          </div>
+          <div class="field">
+            <label>Phone</label>
+            <input type="tel" id="regPhone">
+          </div>
+          <button type="submit" class="btn-primary" id="registerBtn">Create account</button>
+        </form>
+
+        <div class="switch-line">
+          Already registered? <button onclick="showLogin()">Sign in instead</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/login.js"></script>
+</body>
+</html>
